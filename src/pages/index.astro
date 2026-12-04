@@ -1,198 +1,119 @@
 ---
-import BaseHead from '../components/BaseHead.astro';
-import Header from '../components/Header.astro';
-import Footer from '../components/Footer.astro';
-import { SITE_TITLE, SITE_DESCRIPTION } from '../consts';
-import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
-import bibFileRaw from '../data/publications.bib?raw';
+import Site from '../layouts/Site.astro';
+import PubItem from '../components/PubItem.astro';
+import { getPublications, SELECTED } from '../utils/publications';
 import { url } from '../utils/paths';
+import { CONTACT, SOCIAL_LINKS } from '../consts';
+import talks from '../data/talks.json';
+import shelf from '../data/shelf.json';
+import music from '../data/music.json';
+import outreach from '../data/outreach.json';
 
-const posts = (await getCollection('blog')).sort(
-	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
-).slice(0, 3);
-
-interface Author {
-	first: string;
-	last: string;
-}
-
-interface BibEntry {
-	type: string;
-	key: string;
-	fields: Record<string, string>;
-	authors: Author[];
-}
-
-function parseBibTeX(input: string): BibEntry[] {
-    const entries: BibEntry[] = [];
-    const rawEntries = input.split(/@(\w+)\s*\{/g).slice(1);
-
-    for (let i = 0; i < rawEntries.length; i += 2) {
-        const type = rawEntries[i].trim();
-        const body = rawEntries[i+1];
-        if (!body) continue;
-
-        const keyMatch = body.match(/^\s*([^,]+),/);
-        const key = keyMatch ? keyMatch[1].trim() : 'unknown';
-        
-        const fields: Record<string, string> = { title: "Untitled", year: "0000" };
-        const fieldRegex = /(\w+)\s*=\s*(?:\{((?:[^{}]|{[^{}]*})*)\}|"((?:[^"]|\\")*)"|(\d+))/g;
-        
-        let match;
-        while ((match = fieldRegex.exec(body)) !== null) {
-            const fieldKey = match[1].toLowerCase();
-            const val = match[2] || match[3] || match[4] || "";
-            fields[fieldKey] = val.replace(/\s+/g, ' ').trim();
-        }
-
-        let authors: Author[] = [];
-        if (fields.author) {
-            authors = fields.author.split(/\s+and\s+/i).map(str => {
-                const parts = str.split(',');
-                if (parts.length > 1) {
-                    return { first: parts[1].trim(), last: parts[0].trim() };
-                } else {
-                    const names = str.trim().split(' ');
-                    const last = names.pop() || "";
-                    const first = names.join(' ');
-                    return { first, last };
-                }
-            });
-        }
-        entries.push({ type, key, fields, authors });
-    }
-    return entries;
-}
-
-const publications = parseBibTeX(bibFileRaw).sort((a, b) => {
-    return (parseInt(b.fields.year) || 0) - (parseInt(a.fields.year) || 0);
-}).slice(0, 3);
-
-const formatAuthor = (auth: Author) => {
-    return auth.first ? `${auth.first} ${auth.last}` : auth.last;
-};
+const pubs = getPublications();
+const selected = SELECTED.map((k) => pubs.find((p) => p.key === k)).filter((p) => p !== undefined);
+const posts = (await getCollection('blog')).sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()).slice(0, 4);
+const fmt = (d: Date) => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+const podcast = outreach.find((o) => o.title === 'What ALife! Podcast');
 ---
 
-<!doctype html>
-<html lang="en">
-	<head>
-		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} />
-		<style>
-			.hero {
-				display: flex;
-				align-items: center;
-				gap: 4rem;
-				padding: 4rem 0;
-				margin-bottom: 2rem;
-			}
-			.hero-content { flex: 3; }
-			.hero-image { 
-				flex: 2; 
-				text-align: center;
-                position: relative;
-			}
-			.hero-image img {
-				width: 280px;
-				height: 280px;
-				object-fit: cover;
-				border-radius: 50%;
-				border: 6px solid var(--color-bg);
-				box-shadow: 0 0 0 1px var(--color-border), var(--shadow-lg);
-			}
-            
-            .pub-mini-item {
-                margin-bottom: 1.5rem;
-                padding-bottom: 1.5rem;
-                border-bottom: 1px solid var(--color-border);
-            }
-            .pub-mini-item:last-child { border-bottom: none; margin-bottom: 0; }
-            .pub-title { font-weight: 700; color: var(--color-text-main); display: block; margin-bottom: 0.25rem; font-family: var(--font-serif); font-size: 1.1rem; }
-            .pub-meta { font-size: 0.9rem; color: var(--color-text-muted); }
+<Site title="Imy Khan, Ph.D." background={1}>
+	<!-- ============ HERO. Edit the words here. ============ -->
+	<section class="hero">
+		<h1><strong style="font-weight:600">Imy</strong> explores how living and artificial things keep each other going.</h1>
+		<p class="sub">Artificial life researcher, teacher, music maker and hybrid athlete.</p>
+		<p class="sub muted">Currently teaching computer science at the University of Warwick.</p>
+	</section>
 
-			.hero-buttons {
-				display: flex;
-				gap: 1rem;
-				flex-wrap: wrap;
-			}
-			@media (max-width: 768px) {
-				.hero { flex-direction: column-reverse; text-align: center; padding: 2rem 0; gap: 2rem; }
-                .hero-image img { width: 200px; height: 200px; }
-                .hero-buttons { justify-content: center; }
-			}
-		</style>
-	</head>
-	<body>
-		<Header />
-		<main>
-			<section class="hero">
-				<div class="hero-content">
-					<h1 style="margin-bottom: 0.5rem; font-size: 3rem;">Imy Khan, Ph.D.</h1>
-					<h2 style="font-weight: 400; color: var(--color-text-muted); margin-bottom: 1.5rem; font-family: var(--font-sans); text-transform: uppercase; letter-spacing: 0.05em; font-size: 1rem; border-bottom: none; padding-bottom: 0; display: block; margin-top: 0;">
-						Researcher in Artificial Life &amp; Artificial Intelligence
-					</h2>
-					<p style="font-size: 1.1rem; line-height: 1.7; margin-bottom: 2rem;">
-						Hi, I'm Imy Khan: a researcher primarily working on <strong>artificial life, artificial intelligence, cognitive science, and human-robot interaction</strong>. I'm interested in nature (or bio-)inspired intelligence, self-organisation/adaptive systems/cybernetics, social and affective cognition, and the intersection of all of these things.</p>
+	<!-- ============ ABOUT ============ -->
+	<section id="about">
+		<div class="shead"><h2>About</h2><p>The longer version of that first sentence.</p></div>
+		<div class="prose">
+			<p>I build and study living-like systems: simulated agents, robots, and the bonds that form between them and us. The papers are one thing that comes out of that. So are talks, lessons, a podcast and the occasional exhibition.</p>
+			<p>The rest of me writes and produces music, coaches and competes as a hybrid athlete, plays games, and reads books that remind me how little I know.</p>
+			<p><em>Things I keep asking:</em> What counts as an agent? Where does a living system end? Why do social creatures adapt better?</p>
+			<p><a href={url('/about')}>More about me &rarr;</a></p>
+		</div>
+	</section>
 
-<p style="font-size: 1.1rem; line-height: 1.7; margin-bottom: 2rem;">I am currently a Teaching Fellow in the Department of Computer Science at the University of Warwick, and Honorary Research Fellow in the Department of Psychology. I also hold affiliations with DICE Lab (University of Gothenburg), and a Visiting Lecturer at the University of Hertfordshire.</p>
-					</p>
-					<div class="hero-buttons">
-						<a href={url('/publications')} class="btn">View Publications</a>
-						<a href={url('/about')} class="btn btn-outline">More About Me</a>
+	<!-- ============ RESEARCH | BLOG AND ESSAYS ============ -->
+	<section class="cols">
+		<div>
+			<div class="shead" id="research"><h2>Research</h2><p>Bonds, bodies and adaptive machines. <a href={url('/research')}>All research &rarr;</a></p></div>
+			<ul class="list">{selected.map((pub) => <PubItem pub={pub!} />)}</ul>
+		</div>
+		<div>
+			<div class="shead" id="writing"><h2>Blog and Essays</h2><p><a href={url('/blog')}>All posts &rarr;</a></p></div>
+			<ul class="notes">
+				{posts.map((p) => <li><a href={url(`/blog/${p.id}/`)}>{p.data.title}</a><small>{fmt(p.data.pubDate)}</small></li>)}
+			</ul>
+		</div>
+	</section>
+
+	<!-- ============ MUSIC ============ -->
+	<section class="single" id="music">
+		<div class="shead"><h2>Music</h2></div>
+		<p>{music.intro.split('The Hauser Project')[0]}<a href={music.link} target="_blank" rel="noopener">The Hauser Project</a>{music.intro.split('The Hauser Project')[1]}</p>
+		<div class="tracks">
+			{music.tracks.map((t) => (
+				<iframe title={`${t.title} on Spotify`} src={`https://open.spotify.com/embed/track/${t.id}?utm_source=generator`} height="152" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+			))}
+		</div>
+	</section>
+
+	<!-- ============ PODCAST ============ -->
+	<section id="podcast">
+		<div class="shead"><h2>Podcast</h2></div>
+		<div class="feature">
+			<img class="sq" src={url('/whatalife-podcast.jpg')} alt="What ALife! podcast artwork" />
+			<div>
+				<h3>What ALife! Podcast</h3>
+				<p>The What ALife! Podcast is a show I host about artificial life and the people who study it. Part light-hearted conversation, part research round-up, and part deep-dive interview with scientists and practitioners across every career stage, all aimed at breaking down the complexities of ALife and making the field a little more accessible to everyone.</p>
+				<p>You can listen on Spotify, Amazon Music and other platforms.</p>
+				<p><a href={url('/outreach/podcast')}>Episodes &rarr;</a></p>
+			</div>
+		</div>
+	</section>
+
+	<!-- ============ OUTREACH. Edit src/data/outreach.json ============ -->
+	<section id="outreach">
+		<div class="shead"><h2>Outreach</h2></div>
+		{outreach.map((o, i) => (
+			<div class:list={['feature', { flip: i % 2 === 0 }]}>
+				{o.image ? <img class="sq" src={url(o.image)} alt={`${o.title} image`} /> : <div class="sq ph">[IMAGE]</div>}
+				<div>
+					<h3>{o.title}</h3>
+					<p>{o.text}</p>
+					<p><a href={o.href} target="_blank" rel="noopener">{o.link} &rarr;</a></p>
+				</div>
+			</div>
+		))}
+		<p class="muted"><a href={url('/talks')}>Talks &amp; resources &rarr;</a></p>
+	</section>
+
+	<!-- ============ CONTACT | GAMES AND SHELF. Edit src/data/shelf.json ============ -->
+	<section class="split last">
+		<div style="flex: 1 1 250px" id="contact">
+			<div class="shead"><h2>Contact me</h2><p>Collaborations, talks, teaching or just hello.</p></div>
+			<div class="contact">
+				<a class="mail" href={`mailto:${CONTACT.emails[0]}`}>{CONTACT.emails[0]}</a>
+				<ul>{SOCIAL_LINKS.filter((l) => l.icon !== 'email').map((l) => <li><a href={l.href} target="_blank" rel="noopener">{l.label}</a></li>)}<li><a href="https://github.com/imytk" target="_blank" rel="noopener">GitHub</a></li></ul>
+			</div>
+		</div>
+		<div style="flex: 3 1 440px" id="games">
+			<div class="shead"><h2>Games &amp; shelf</h2></div>
+			{[['Games in rotation', shelf.games], ['Books in rotation', shelf.books], ['Music in rotation', shelf.music]].map(([label, items]) => (
+				<>
+					<h3 class="group">{label as string}</h3>
+					<div class="shelf">
+						{(items as any[]).map((it) => (
+							<div class="cover" style={`background:${it.bg};color:${it.fg}`}>
+								{it.image ? <img src={url(it.image)} alt={it.title} /> : <><b>{it.title}</b><small>{it.note}</small></>}
+							</div>
+						))}
 					</div>
-				</div>
-				<div class="hero-image">
-					<Image src={url('/prof_pic.jpg')} width={280} height={280} alt="Imy Khan" fetchpriority="high" decoding="async" />
-				</div>
-			</section>
-
-			<hr style="margin: 3rem 0; border-top: 1px solid var(--color-border);" />
-
-			<div class="grid-2" style="gap: 4rem; margin-top: 0;">
-                <section>
-                    <h2 style="margin-top: 0;">Selected Publications</h2>
-                    <div class="publication-list">
-                        {publications.length > 0 ? publications.map((pub) => (
-                            <div class="pub-mini-item">
-                                <span class="pub-title">{pub.fields.title.replace(/[{}]/g, '')}</span>
-                                <div class="pub-meta">
-                                    {pub.authors.map(a => formatAuthor(a)).join(', ')}
-                                    <br/>
-                                    <span style="font-style: italic; color: var(--color-accent);">
-                                        {(pub.fields.journal || pub.fields.booktitle || pub.fields.publisher || "Preprint").replace(/[{}]/g, '')}
-                                    </span>
-                                    {pub.fields.year && <span>, {pub.fields.year}</span>}
-                                </div>
-                            </div>
-                        )) : <p>No publications found.</p>}
-                    </div>
-                    <div style="margin-top: 1.5rem;">
-                        <a href={url('/publications')} style="font-weight: 600;">View Full List &rarr;</a>
-                    </div>
-                </section>
-
-                <section>
-                    <h2 style="margin-top: 0;">Latest Posts</h2>
-                    <ul style="list-style: none; padding: 0;">
-                        {posts.map((post) => (
-                            <li style="margin-bottom: 1.5rem; padding-bottom: 1.5rem; border-bottom: 1px dashed var(--color-border);">
-                                <a href={url(`/blog/${post.id}/`)} style="display: block; font-family: var(--font-serif); font-size: 1.1rem; font-weight: 600; color: var(--color-text-main); margin-bottom: 0.25rem;">
-                                    {post.data.title}
-                                </a>
-                                <small style="color: var(--color-text-muted); text-transform: uppercase; font-size: 0.8rem;">
-                                    {post.data.pubDate.toLocaleDateString('en-us', {
-                                        year: 'numeric',
-                                        month: 'short',
-                                        day: 'numeric',
-                                    })}
-                                </small>
-                            </li>
-                        ))}
-                    </ul>
-                    <a href={url('/blog')} style="font-weight: 600;">View Blog &rarr;</a>
-                </section>
-            </div>
-		</main>
-		<Footer />
-	</body>
-</html>
+				</>
+			))}
+		</div>
+	</section>
+</Site>

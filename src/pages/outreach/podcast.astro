@@ -1,6 +1,24 @@
 ---
 import { url } from '../../utils/paths';
+import { PODCAST_RSS } from '../../consts';
 import Layout from '../../layouts/BlogPost.astro';
+
+interface Episode { title: string; link: string; date: string; description: string }
+let episodes: Episode[] = [];
+if (PODCAST_RSS) {
+	try {
+		const xml = await (await fetch(PODCAST_RSS)).text();
+		const tag = (s: string, t: string) => s.match(new RegExp(`<${t}[^>]*>(?:<!\\[CDATA\\[)?([\\s\\S]*?)(?:\\]\\]>)?</${t}>`))?.[1].trim() ?? '';
+		episodes = [...xml.matchAll(/<item>([\s\S]*?)<\/item>/g)].slice(0, 20).map((m) => ({
+			title: tag(m[1], 'title'),
+			link: tag(m[1], 'link'),
+			date: tag(m[1], 'pubDate'),
+			description: tag(m[1], 'description').replace(/<[^>]+>/g, '').slice(0, 280),
+		}));
+	} catch {
+		episodes = []; // if the feed is unreachable, the page still builds with the Spotify player
+	}
+}
 ---
 
 <Layout
@@ -17,4 +35,16 @@ import Layout from '../../layouts/BlogPost.astro';
 		The <strong>What ALife! Podcast</strong> is a show I host about artificial life and the people who study it. Part light-hearted conversation, part research round-up, and part deep-dive interview with scientists and practitioners across every career stage, all aimed at breaking down the complexities of ALife and making the field a little more accessible to everyone. You can listen below, or find it on Spotify, Amazon Music, and other platforms.
 	</p>
 	<iframe style="border-radius:12px" src="https://open.spotify.com/embed/show/3u2WswlGc9tThXCYHonUGy?utm_source=generator" width="100%" height="352" frameborder="0" allowfullscreen loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+	{episodes.length > 0 && (
+		<h2>Episodes</h2>
+		<ul style="list-style:none;padding:0">
+			{episodes.map((e) => (
+				<li style="padding:14px 0;border-top:1px solid var(--color-border)">
+					<a href={e.link} target="_blank" rel="noopener"><strong>{e.title}</strong></a>
+					<div style="font-size:13px;color:var(--color-text-muted)">{e.date && new Date(e.date).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' })}</div>
+					<div style="color:var(--color-text-muted)">{e.description}</div>
+				</li>
+			))}
+		</ul>
+	)}
 </Layout>

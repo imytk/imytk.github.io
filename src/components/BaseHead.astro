@@ -52,14 +52,10 @@ const imageUrl = typeof image === 'string'
 			root.style.setProperty('background-color', 'var(--color-bg)');
 			root.style.colorScheme = dark ? 'dark' : 'light';
 		};
-		let theme = 'light';
+		let theme = 'dark';
 		try {
 			const s = localStorage.getItem('theme');
-			if (s === 'dark' || s === 'light') theme = s;
-			else if (matchMedia('(prefers-color-scheme: dark)').matches) theme = 'dark';
-		} catch {
-			if (matchMedia('(prefers-color-scheme: dark)').matches) theme = 'dark';
-		}
+		} catch {}
 		paintTheme(theme);
 		window.addEventListener('load', () => root.setAttribute('data-theme-ready', 'true'), { once: true });
 		window.__setPreferredTheme = paintTheme;
@@ -67,23 +63,15 @@ const imageUrl = typeof image === 'string'
 </script>
 <style is:inline>
 	/* CSS variables inline — available immediately in all modes (dev + prod), before any external CSS */
-	:root {
-		--color-bg: #ffffff;
-		--color-bg-offset: #ffffff;
-		--color-bg-header: rgba(255, 255, 255, 0.85);
-		--color-text-main: #1a1a1a;
-		--color-text-muted: #555555;
-		--color-accent: #003366;
-		--color-border: #eaeaea;
-	}
-	[data-theme='dark'] {
-		--color-bg: #0f172a;
-		--color-bg-offset: #0f172a;
-		--color-bg-header: rgba(15, 23, 42, 0.8);
-		--color-text-main: #e2e8f0;
-		--color-text-muted: #94a3b8;
-		--color-accent: #60a5fa;
-		--color-border: #334155;
+	:root, [data-theme='dark'], [data-theme='light'] {
+		--color-bg: #050506;
+		--color-bg-offset: #0e0e11;
+		--color-bg-header: rgba(5, 5, 6, 0.85);
+		--color-text-main: #f0efec;
+		--color-text-muted: #a2a2a8;
+		--color-accent: #ff7a59;
+		--color-accent-2: #5fd4ff;
+		--color-border: #232327;
 	}
 	html, body { min-height: 100%; background-color: var(--color-bg); }
 	@media (prefers-color-scheme: dark) {
@@ -137,7 +125,10 @@ const imageUrl = typeof image === 'string'
 	href={new URL('rss.xml', Astro.site)}
 />
 <meta name="generator" content={Astro.generator} />
-<meta name="color-scheme" content="light dark" />
+<meta name="color-scheme" content="dark" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&family=Inter:wght@400;600&display=swap" />
 
 <style
 	is:inline

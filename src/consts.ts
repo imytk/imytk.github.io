@@ -57,3 +57,8 @@ export const FOOTER_CREDIT = {
 // to enable it; leave it unset to disable analytics entirely.
 export const UMAMI_SRC = import.meta.env.PUBLIC_UMAMI_SRC ?? 'https://cloud.umami.is/script.js';
 export const UMAMI_WEBSITE_ID = import.meta.env.PUBLIC_UMAMI_WEBSITE_ID ?? '';
+
+// Podcast RSS feed. Paste your feed address here (your podcast host shows it) and the
+// podcast page will list the latest episodes automatically each time the site builds.
+// Leave it empty to show only the Spotify player.
+export const PODCAST_RSS = '';

@@ -1,0 +1,17 @@
+{
+	"_help": "Add or remove entries here. Optional: \"image\": \"/shelf/soma.jpg\" (put the file in public/shelf/) to show cover art instead of the coloured tile.",
+	"games": [
+		{ "title": "SOMA", "note": "Game", "bg": "#173f4f", "fg": "#e9f6fa" },
+		{ "title": "NieR: Automata", "note": "Game", "bg": "#d9d1bd", "fg": "#27241d" },
+		{ "title": "Hades", "note": "Game", "bg": "#702a24", "fg": "#ffece4" },
+		{ "title": "Meccha Chameleon", "note": "Game", "bg": "#2f5d3a", "fg": "#eefbe9" }
+	],
+	"books": [
+		{ "title": "Thinking in Systems", "note": "Meadows", "bg": "#e8b23a", "fg": "#221a05" }
+	],
+	"music": [
+		{ "title": "J. Cole", "note": "Music", "bg": "#3a2a1a", "fg": "#ffe9cf" },
+		{ "title": "Alcest", "note": "Music", "bg": "#30476b", "fg": "#e6f0ff" },
+		{ "title": "TesseracT", "note": "Music", "bg": "#2a2a2a", "fg": "#f1f1f1" }
+	]
+}

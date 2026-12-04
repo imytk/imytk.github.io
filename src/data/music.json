@@ -1,0 +1,11 @@
+{
+	"intro": "Our hip hop collective, The Hauser Project, is on hiatus: we may get back to it again soon. Feel free to check some music out below.",
+	"link": "http://www.thehauserproject.com/",
+	"_help": "Spotify track IDs are the part of a track link after /track/ and before the ?",
+	"tracks": [
+		{ "title": "Good & Evil", "id": "4taitFrzTFhNSzuMOjOyEh" },
+		{ "title": "La La La", "id": "04nrsweRxOmOr8m2W4SPUg" },
+		{ "title": "Rise", "id": "634VJl8XcjWIDt3gP6YpwE" },
+		{ "title": "The Legend Never Dies", "id": "3cWGkIRSHGvNXdFEyKiK1X" }
+	]
+}

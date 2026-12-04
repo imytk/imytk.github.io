@@ -1,0 +1,15 @@
+---
+import Site from '../layouts/Site.astro';
+import PubItem from '../components/PubItem.astro';
+import { getPublications } from '../utils/publications';
+
+const pubs = getPublications();
+---
+
+<Site title="Research | Imy Khan, Ph.D." description="Publications and research by Imy Khan.">
+	<section class="hero small">
+		<h1>Research</h1>
+		<p class="sub muted">Questions I chase, and the work that came out of them. The full list also lives on <a href="https://scholar.google.com/citations?user=exLEmtMAAAAJ" target="_blank" rel="noopener">Google Scholar</a>.</p>
+	</section>
+	<ul class="list full">{pubs.map((pub) => <PubItem pub={pub} />)}</ul>
+</Site>

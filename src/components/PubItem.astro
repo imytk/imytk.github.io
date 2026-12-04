@@ -1,0 +1,15 @@
+---
+import type { Pub } from '../utils/publications';
+const { pub } = Astro.props as { pub: Pub };
+const first = pub.links[0];
+---
+
+<li>
+	<h3 class="pt">{first ? <a href={first.href} target="_blank" rel="noopener">{pub.title}</a> : <span>{pub.title}</span>}</h3>
+	<p class="au">{pub.authors.map((a, i) => (<>{a === 'Imran Khan' ? <strong>{a}</strong> : a}{i < pub.authors.length - 1 ? ', ' : ''}</>))}</p>
+	<p class="ve">
+		<em>{pub.venue}</em> · {pub.year}
+		{pub.links.map((l) => (<> · <a href={l.href} target="_blank" rel="noopener">{l.label}</a></>))}
+	</p>
+	{pub.award && <span class="award">{pub.award}</span>}
+</li>

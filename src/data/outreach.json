@@ -1,0 +1,6 @@
+[
+	{ "title": "ALife Expo", "image": "/alife_expo.png", "text": "The ALife Expo is a public-facing, digital exhibition designed to open up the world of artificial life to everyone, with no background required.", "link": "Visit the ALife Expo", "href": "https://alife-expo.org" },
+	{ "title": "ALife Newsletter", "image": "", "text": "A bi-monthly digital publication for Artificial Life (ALife) community updates. I am part of the coordination team.", "link": "Read the newsletter", "href": "https://alife.org/category/newsletter/" },
+	{ "title": "ALife & Society", "image": "", "text": "I coordinate this Special Interest Group and interdisciplinary working group.", "link": "Find out more", "href": "http://www.alifeandsociety.org" },
+	{ "title": "ISAL Education & Social Outreach", "image": "", "text": "Education and Social Outreach Chair for the International Society of Artificial Life, 2026–28.", "link": "ISAL", "href": "https://alife.org" }
+]

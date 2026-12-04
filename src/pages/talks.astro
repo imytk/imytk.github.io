@@ -1,0 +1,22 @@
+---
+import Site from '../layouts/Site.astro';
+import talks from '../data/talks.json';
+import { url } from '../utils/paths';
+---
+
+<Site title="Talks & Resources | Imy Khan, Ph.D.">
+	<section class="hero small">
+		<h1>Talks &amp; Resources</h1>
+		<p class="sub muted">Recordings, slides and other things you can watch, hear or reuse. Edit <code>src/data/talks.json</code> to add more.</p>
+	</section>
+	<ul class="list full">
+		{talks.map((t) => (
+			<li>
+				<span class="tag">[{t.label}]</span>
+				<h3 class="pt"><a href={t.href.startsWith('/') ? url(t.href) : t.href} target="_blank" rel="noopener">{t.title}</a></h3>
+				{t.note && <p class="au">{t.note}</p>}
+				<p class="ve">{t.meta}</p>
+			</li>
+		))}
+	</ul>
+</Site>
