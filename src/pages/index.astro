@@ -27,7 +27,7 @@ const podcast = outreach.find((o) => o.title === 'What ALife! Podcast');
 
 	<!-- ============ ABOUT ============ -->
 	<section id="about">
-		<div class="shead"><h2>About</h2><p>The longer version of that first sentence.</p></div>
+		<div class="shead"><h2>About</h2></div>
 		<div class="prose">
 			<p>I build and study living-like systems: simulated agents, robots, and the bonds that form between them and us. The papers are one thing that comes out of that. So are talks, lessons, a podcast and the occasional exhibition.</p>
 			<p>The rest of me writes and produces music, coaches and competes as a hybrid athlete, plays games, and reads books that remind me how little I know.</p>
@@ -39,7 +39,7 @@ const podcast = outreach.find((o) => o.title === 'What ALife! Podcast');
 	<!-- ============ RESEARCH | BLOG AND ESSAYS ============ -->
 	<section class="cols">
 		<div>
-			<div class="shead" id="research"><h2>Research</h2><p>Bonds, bodies and adaptive machines. <a href={url('/research')}>All research &rarr;</a></p></div>
+			<div class="shead" id="research"><h2>Research</h2><p><a href={url('/research')}>All research &rarr;</a></p></div>
 			<ul class="list">{selected.map((pub) => <PubItem pub={pub!} />)}</ul>
 		</div>
 		<div>
@@ -94,7 +94,7 @@ const podcast = outreach.find((o) => o.title === 'What ALife! Podcast');
 	<!-- ============ CONTACT | GAMES AND SHELF. Edit src/data/shelf.json ============ -->
 	<section class="split last">
 		<div style="flex: 1 1 250px" id="contact">
-			<div class="shead"><h2>Contact me</h2><p>Collaborations, talks, teaching or just hello.</p></div>
+			<div class="shead"><h2>Contact me</h2></div>
 			<div class="contact">
 				<a class="mail" href={`mailto:${CONTACT.emails[0]}`}>{CONTACT.emails[0]}</a>
 				<ul>{SOCIAL_LINKS.filter((l) => l.icon !== 'email').map((l) => <li><a href={l.href} target="_blank" rel="noopener">{l.label}</a></li>)}<li><a href="https://github.com/imytk" target="_blank" rel="noopener">GitHub</a></li></ul>

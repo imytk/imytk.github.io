@@ -5,7 +5,7 @@
 	position: absolute; left: 0; top: 0; width: 100%; height: 720px; pointer-events: none;
 	-webkit-mask-image: linear-gradient(#000 65%, transparent); mask-image: linear-gradient(#000 65%, transparent);
 }
-.site main.wrap { position: relative; max-width: var(--max-width); margin: 0 auto; padding: 0 40px; }
+.site main.wrap { position: relative; max-width: var(--max-width); margin: 0 auto; padding: 0 clamp(24px, 7vw, 96px); }
 @media (max-width: 600px) { .site main.wrap { padding: 0 20px; } }
 .site section { padding: 64px 0; }
 .site h1 { font-size: clamp(40px, 6.2vw, 70px); line-height: 1.08; margin: 0 0 24px; text-wrap: pretty; }
