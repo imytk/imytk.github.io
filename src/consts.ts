@@ -61,4 +61,4 @@ export const UMAMI_WEBSITE_ID = import.meta.env.PUBLIC_UMAMI_WEBSITE_ID ?? '';
 // Podcast RSS feed. Paste your feed address here (your podcast host shows it) and the
 // podcast page will list the latest episodes automatically each time the site builds.
 // Leave it empty to show only the Spotify player.
-export const PODCAST_RSS = '';
+export const PODCAST_RSS = 'https://anchor.fm/s/f21938c0/podcast/rss';

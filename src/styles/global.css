@@ -59,12 +59,12 @@ html {
 }
 
 body {
-	font-family: var(--font-sans);
+	font-family: var(--font-serif);
 	background-color: var(--color-bg);
 	color: var(--color-text-main);
 	line-height: 1.6;
 	margin: 0;
-	font-size: 18px;
+	font-size: 20px;
 	transition: background-color 0.3s ease, color 0.3s ease;
 }
 
