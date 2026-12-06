@@ -1,5 +1,5 @@
 {
-	"_help": "Add or remove entries here. Optional: \"image\": \"/shelf/soma.jpg\" (put the file in public/shelf/) to show cover art instead of the coloured tile.",
+	"_help": "Add or remove entries here. Optional: \"image\": \"/shelf/soma.jpg\" (put the file in public/shelf/games, public/shelf/books or public/shelf/music, e.g. \"/shelf/games/soma.jpg\") to show cover art instead of the coloured tile.",
 	"games": [
 		{ "title": "SOMA", "note": "Game", "bg": "#173f4f", "fg": "#e9f6fa" },
 		{ "title": "NieR: Automata", "note": "Game", "bg": "#d9d1bd", "fg": "#27241d" },
